@@ -21,6 +21,14 @@ if [ -n "${BUILD_COMMAND:-}" ]; then
 else build_args || exit 1; case "$FW" in
   flutter)
     . "$ROOT/scripts/build/flutter_sdk.sh"; flutter_sdk || fail
+    # Centerpty: the public app repo excludes android/app/google-services.json.
+    # Decode it from the GOOGLE_SERVICES_JSON_B64 secret into the runner-only
+    # checkout (never committed, never printed) so Firebase plugins can build.
+    if [ -n "${GOOGLE_SERVICES_JSON_B64:-}" ] && [ ! -f android/app/google-services.json ]; then
+      mkdir -p android/app
+      printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 -d > android/app/google-services.json || fail
+    fi
+    [ -f android/app/google-services.json ] || echo "::warning::android/app/google-services.json is missing and GOOGLE_SERVICES_JSON_B64 secret is not set; add the secret (see CENTERPTY.md) or the Flutter build may fail on Firebase plugins"
     q flutter pub get || fail
     # Debug, like the iOS Simulator build: no signing key needed, a faster build,
     # and Flutter draws its overflow warnings on screen, where the agents see them

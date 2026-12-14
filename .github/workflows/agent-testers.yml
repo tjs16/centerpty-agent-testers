@@ -22,10 +22,10 @@ on:
         default: ""
       app_dir:
         description: App folder (where package.json is)
-        default: demo-app
+        default: "."   # Centerpty: Flutter app is at the source repo root
       app_id:
         description: Android package / iOS bundle id (if a platform uses another id, the one inside its built app is used)
-        default: com.example.tinytodo
+        default: com.centerpty.userapp   # Centerpty Android package
       framework:
         description: auto, flutter, expo, react-native, capacitor, nativescript, kmp, native or maui
         default: auto
@@ -46,7 +46,7 @@ on:
         default: ""
       source_repo:
         description: owner/name of the app repo (empty = this repo)
-        default: ""
+        default: "tjs16/v4.3-user-testing"   # Centerpty test app (test.centerpty.com build only)
       ref:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
@@ -161,6 +161,7 @@ jobs:
           BUILD_COMMAND: ${{ inputs.android_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}   # Centerpty: decoded by scripts/build/android.sh, never committed
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"

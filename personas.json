@@ -214,5 +214,41 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "cp_es_normal",
+    "platform": "android",
+    "profile": "Shopper in Panama, 38, reads Spanish, normal text size, patient and careful.",
+    "goal": "Browse Centerpty as a guest in Spanish: Home, Shop and FOOD, All Categories, and one store, without signing in or buying anything.",
+    "locale": "es-PA",
+    "geo": [8.9824, -79.5199],
+    "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "cp_es_large",
+    "platform": "android",
+    "profile": "Retired shopper in Panama, 71, reads Spanish, low vision, uses Android's largest font size (200%).",
+    "goal": "Browse Centerpty as a guest in Spanish with the largest text: every button and label must stay readable and reachable, without signing in or buying.",
+    "locale": "es-PA",
+    "geo": [8.9824, -79.5199],
+    "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "cp_en_dark",
+    "platform": "android",
+    "profile": "Student in Panama, 24, reads English, dark mode everywhere, taps fast and skips onboarding text.",
+    "goal": "Browse Centerpty as a guest in English dark mode: reach Shop and FOOD fast, open Star Perfume, and check the store category bar, without signing in or buying.",
+    "locale": "en-US",
+    "geo": [8.9824, -79.5199],
+    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "cp_en_small",
+    "platform": "android",
+    "profile": "Worker in Panama, 45, reads English, cheap small phone, normal text, careful with every button.",
+    "goal": "Browse Centerpty as a guest in English on a small screen: Home, Shop, FOOD, All Categories and a long product list to its end, without signing in or buying.",
+    "locale": "en-US",
+    "geo": [8.9824, -79.5199],
+    "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.0, "theme": "light"}
   }
 ]

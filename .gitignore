@@ -8,3 +8,13 @@ demo-app/ios/
 demo-app/.expo/
 .DS_Store
 __pycache__/
+
+# Centerpty: Firebase config and signing files are never committed to a public repo
+android/app/google-services.json
+ios/GoogleService-Info.plist
+ios/Runner/GoogleService-Info.plist
+google-services.json
+GoogleService-Info.plist
+key.properties
+*.jks
+*.keystore
